@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чёрный Лог.Инфо — Официальный информационный портал МО</title>
+    <!-- SYS_AUDIT: ttyS0 override sequence [6:6:6] on primary nav nodes -->
+    <style>
+        :root {
+            --bg-main: #0e1013;
+            --bg-surface: #15181e;
+            --bg-elevated: #1c2028;
+            --border-color: #272c36;
+            --text-primary: #e4e7ec;
+            --text-secondary: #98a2b3;
+            --text-muted: #667085;
+            --accent-blue: #3b82f6;
+            --accent-red: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.55;
+            font-size: 15px;
+        }
+
+        .top-bar {
+            background-color: #090b0d;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 12px;
+            color: var(--text-secondary);
+            padding: 7px 20px;
+        }
+
+        .top-bar-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar span strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        header {
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            padding: 22px 20px;
+        }
+
+        .header-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .emblem {
+            width: 42px;
+            height: 42px;
+            border: 1px solid #384152;
+            background: #101318;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: var(--text-primary);
+        }
+
+        .brand-text p {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        nav {
+            background-color: var(--bg-elevated);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            padding: 0 20px;
+            gap: 4px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-secondary);
+            padding: 13px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-btn.active {
+            color: var(--text-primary);
+            border-bottom-color: var(--accent-blue);
+        }
+
+        .alert-banner {
+            max-width: 1080px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+        }
+
+        .alert-box {
+            background-color: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(220, 38, 38, 0.35);
+            border-left: 3px solid var(--accent-red);
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #fca5a5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-tag {
+            background: var(--accent-red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .main-layout {
+            max-width: 1080px;
+            margin: 24px auto 48px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feed-section {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .section-heading {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin: 0 0 4px;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .rubric {
+            color: var(--accent-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.4px;
+        }
+
+        .rubric.urgent {
+            color: #ef4444;
+        }
+
+        .card h2 {
+            margin: 0 0 10px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .card p {
+            margin: 0 0 10px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .widget {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 18px;
+        }
+
+        .widget h3 {
+            margin: 0 0 12px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .info-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(39, 44, 54, 0.6);
+            color: var(--text-secondary);
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 10px;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .form-status {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #f87171;
+            display: none;
+        }
+
+        footer {
+            background-color: #090b0d;
+            border-top: 1px solid var(--border-color);
+            padding: 24px 20px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .footer-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Real Linux TTY Terminal Overlay */
+        #tty-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000000;
+            color: #d4d4d4;
+            font-family: "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.45;
+            padding: 18px 22px;
+            z-index: 2147483647;
+            overflow-y: auto;
+        }
+
+        #tty-history {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .tty-line {
+            display: flex;
+            align-items: center;
+            margin-top: 2px;
+        }
+
+        .tty-prompt {
+            color: #4ade80;
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+
+        .tty-prompt .path {
+            color: #60a5fa;
+        }
+
+        #tty-input {
+            background: transparent;
+            border: none;
+            color: #f4f4f5;
+            font-family: inherit;
+            font-size: 14px;
+            flex: 1;
+            outline: none;
+            caret-color: #d4d4d4;
+        }
+
+        .dir-color { color: #60a5fa; font-weight: bold; }
+        .exec-color { color: #4ade80; }
+        .err-color { color: #f87171; }
+        .dim-color { color: #71717a; }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="top-bar-inner">
+        <span>МО «Чёрный Лог» • Северный район</span>
+        <span>Метеосводка: <strong>-16°C, низовая метель, порывы до 19 м/с</strong></span>
+        <span>ЕДДС: <strong>112</strong></span>
+    </div>
+</div>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="emblem">ЧЛ</div>
+            <div class="brand-text">
+                <h1>Чёрный Лог.Инфо</h1>
+                <p>Информационно-аналитический вестник муниципального образования</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <button type="button" class="nav-btn active" data-tab="incidents">Происшествия</button>
+        <button type="button" class="nav-btn" data-tab="official">Официально</button>
+        <button type="button" class="nav-btn" data-tab="appeals">Обращения</button>
+    </div>
+</nav>
+
+<div class="alert-banner">
+    <div class="alert-box">
+        <span class="alert-tag">Штормовое предупреждение</span>
+        <span>В связи с ухудшением погодных условий и заносами на участке трассы Р-404 движение междугороднего транспорта временно приостановлено.</span>
+    </div>
+</div>
+
+<main class="main-layout">
+    <section class="feed-section" id="news-feed">
+        <h2 class="section-heading" id="feed-title">Оперативные сводки и происшествия</h2>
+
+        <article class="card" data-category="incidents">
+            <div class="card-meta">
+                <span class="rubric urgent">Оперативная сводка</span>
+                <span>•</span>
+                <span>14 ноября, 08:40</span>
+            </div>
+            <h2>Проверка сообщения о неизвестном в районе северной лесовозной дороги</h2>
+            <p>В дежурную часть поступила информация от жителей крайних домов по улице Лесной. Около 00:20 со стороны заброшенного лесничества в направлении объездной трассы пробежал мужчина без верхней одежды.</p>
+            <p>Наряд патрульно-постовой службы обследовал прилегающий лесной массив. Из-за сильного снегопада следы на грунтовой дороге оказались заметены. Личность гражданина устанавливается.</p>
+        </article>
+
+        <article class="card" data-category="incidents">
+            <div class="card-meta">
+                <span class="rubric">Розыск</span>
+                <span>•</span>
+                <span>09 ноября, 14:15</span>
+            </div>
+            <h2>Обновление реестра пропавших без вести за осенний период</h2>
+            <p>Отделом внутренних дел продолжаются розыскные мероприятия в отношении троих граждан, утративших связь с родственниками в октябре—ноябре текущего года на территории района.</p>
+            <p>Последняя активность мобильных терминалов всех троих абонентов фиксировалась в зоне действия базовой станции №9 (северный сектор, квадрат старой просеки).</p>
+        </article>
+
+        <article class="card" data-category="official">
+            <div class="card-meta">
+                <span class="rubric">ЖКХ и энергетика</span>
+                <span>•</span>
+                <span>13 ноября, 19:05</span>
+            </div>
+            <h2>Аварийно-восстановительные работы на подстанции ТП-04</h2>
+            <p>По сообщению диспетчерской службы районных электросетей, в ночное время произошёл обрыв магистрального кабеля связи и резервной линии электропитания северного сектора.</p>
+            <p>Стационарная телефонная связь с районным центром работает с перебоями. Выезд ремонтной бригады запланирован после расчистки подъездных путей спецтехникой.</p>
+        </article>
+
+        <article class="card" data-category="official">
+            <div class="card-meta">
+                <span class="rubric">Администрация</span>
+                <span>•</span>
+                <span>05 ноября, 11:30</span>
+            </div>
+            <h2>О запрете посещения заброшенных объектов лесного хозяйства</h2>
+            <p>Администрация МО «Чёрный Лог» напоминает об ответственности за проникновение на территорию законсервированных хозяйственных построек и подземных хранилищ бывшего леспромхоза.</p>
+        </article>
+
+        <article class="card" data-category="appeals" style="display: none;">
+            <div class="card-meta">
+                <span class="rubric">Приёмная граждан</span>
+                <span>•</span>
+                <span>Информационное сообщение</span>
+            </div>
+            <h2>Порядок подачи электронных обращений в период ЧС</h2>
+            <p>В связи с нестабильной работой магистрального канала связи срок регистрации электронных заявлений через форму обратной связи может быть увеличен до 72 часов.</p>
+            <p>При возникновении непосредственной угрозы жизни и здоровью необходимо обращаться по единому номеру экстренных служб 112.</p>
+        </article>
+    </section>
+
+    <aside class="sidebar">
+        <div class="widget">
+            <h3>Дежурные службы</h3>
+            <ul class="info-list">
+                <li><span>Единая служба спасения</span><strong>112</strong></li>
+                <li><span>Дежурная часть ОВД</span><strong>02 / 102</strong></li>
+                <li><span>Диспетчер электросетей</span><strong>4-12-09</strong></li>
+                <li><span>Фельдшерский пункт</span><strong>4-11-83</strong></li>
+            </ul>
+        </div>
+
+        <div class="widget">
+            <h3>Сообщить о происшествии</h3>
+            <form id="report-form">
+                <div class="form-group">
+                    <label for="rep-name">ФИО или контактные данные</label>
+                    <input type="text" id="rep-name" placeholder="Необязательно">
+                </div>
+                <div class="form-group">
+                    <label for="rep-text">Текст сообщения</label>
+                    <textarea id="rep-text" rows="3" placeholder="Опишите обстоятельства..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Отправить в дежурную часть</button>
+                <div class="form-status" id="form-status">Ошибка шлюза (504 Gateway Timeout): узел связи недоступен.</div>
+            </form>
+        </div>
+    </aside>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <span>© 2026 Информационный вестник МО «Чёрный Лог». Все права защищены.</span>
+        <span>Узел маршрутизации: node09-clog</span>
+    </div>
+</footer>
+
+<!-- Linux TTY Terminal -->
+<div id="tty-screen">
+    <div id="tty-history"></div>
+    <div class="tty-line">
+        <span class="tty-prompt" id="tty-prompt-label">observer@node09-clog:<span class="path">~</span>$</span>
+        <input type="text" id="tty-input" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const navClicks = { incidents: 0, official: 0, appeals: 0 };
+    let ttyUnlocked = false;
+
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const titleEl = document.getElementById('feed-title');
+    const cards = document.querySelectorAll('#news-feed .card');
+    const ttyScreen = document.getElementById('tty-screen');
+    const ttyHistory = document.getElementById('tty-history');
+    const ttyInput = document.getElementById('tty-input');
+    const ttyPromptLabel = document.getElementById('tty-prompt-label');
+    const reportForm = document.getElementById('report-form');
+
+    navButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            const category = btn.getAttribute('data-tab');
+            if (!category) return;
+
+            navClicks[category] = (navClicks[category] || 0) + 1;
+
+            navButtons.forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+
+            if (category === 'incidents') {
+                titleEl.textContent = 'Оперативные сводки и происшествия';
+                cards.forEach(function(c) {
+                    const cat = c.getAttribute('data-category');
+                    c.style.display = (cat === 'incidents' || cat === 'official') ? 'block' : 'none';
+                });
+            } else if (category === 'official') {
+                titleEl.textContent = 'Официальные документы и сообщения ЖКХ';
+                cards.forEach(function(c) {
+                    c.style.display = (c.getAttribute('data-category') === 'official') ? 'block' : 'none';
+                });
+            } else if (category === 'appeals') {
+                titleEl.textContent = 'Электронная приёмная и обращения граждан';
+                cards.forEach(function(c) {
+                    c.style.display = (c.getAttribute('data-category') === 'appeals') ? 'block' : 'none';
+                });
+            }
+
+            if (!ttyUnlocked && navClicks.incidents >= 6 && navClicks.official >= 6 && navClicks.appeals >= 6) {
+                ttyUnlocked = true;
+                bootTerminal();
+            }
+        });
+    });
+
+    if (reportForm) {
+        reportForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const status = document.getElementById('form-status');
+            if (status) status.style.display = 'block';
+        });
+    }
+
+    ttyScreen.addEventListener('click', function() {
+        ttyInput.focus();
+    });
+
+    // Virtual Linux Filesystem
+    const fs = {
+        '/home/observer': {
+            type: 'dir',
+            children: ['README.txt', 'logs', 'archive', '.sys']
+        },
+        '/home/observer/README.txt': {
+            type: 'file',
+            perms: '-rw-r--r--',
+            size: '312',
+            date: 'Nov 10 02:14',
+            content: 'NODE09-CLOG TELEMETRY RELAY
+===========================
+Автоматический сбор логов с периметра объекта №1 (Старое лесничество).
+Используйте стандартные команды bash (ls, cd, cat, base64) для проверки журналов.
+Системные конфигурации перенесены в скрытый каталог.'
+        },
+        '/home/observer/logs': {
+            type: 'dir',
+            children: ['perimeter_14_11.log', 'substation_04.log']
+        },
+        '/home/observer/logs/perimeter_14_11.log': {
+            type: 'file',
+            perms: '-rw-r-----',
+            size: '684',
+            date: 'Nov 14 00:19',
+            content: '[23:41:08] SENSOR_BSMNT: вибрация на запорном механизме двери подвала
+[23:54:19] LOCK_CTRL: механическое вскрытие замка (сектор B)
+[00:08:42] CAM_HALL_01: движение зафиксировано — Объект #04
+[00:13:55] GATE_NORTH: выход за внешний периметр участка
+[00:14:03] TRACKER_SYS: Объект #04 движется по северной дороге к трассе Р-404
+[00:15:10] AUTO_NOTE: протокол удержания выполнен. Передача координат на узел №2.'
+        },
+        '/home/observer/logs/substation_04.log': {
+            type: 'file',
+            perms: '-rw-r-----',
+            size: '295',
+            date: 'Nov 13 23:51',
+            content: '[23:50:11] PWR_GRID: принудительное отключение фидера №4 (оператор: local)
+[23:50:14] PSTN_LINE: магистраль телефонной связи переведена в автономный режим
+[23:50:19] NET_GW: входящие обращения граждан заблокированы (HTTP 504)'
+        },
+        '/home/observer/archive': {
+            type: 'dir',
+            children: ['subjects.db', 'transcript_04.txt']
+        },
+        '/home/observer/archive/subjects.db': {
+            type: 'file',
+            perms: '-rw-------',
+            size: '518',
+            date: 'Nov 14 01:05',
+            content: 'ID   | STATUS      | NOTES
+-----+-------------+------------------------------------------------
+#01  | TERMINATED  | Не покинул нижний уровень.
+#02  | TERMINATED  | Ошибка при попытке взлома щитка.
+#03  | TERMINATED  | Попытка побега пресечена на периметре.
+#04  | ESCAPED     | Вышел из дома №1. Направлен в сторону бункера.'
+        },
+        '/home/observer/archive/transcript_04.txt': {
+            type: 'file',
+            perms: '-rw-------',
+            size: '442',
+            date: 'Nov 14 01:12',
+            content: '[АУДИОЗАПИСЬ ДИКТОФОНА #04 — 00:16]
+"Дверь была открыта не по ошибке. Старый дом стал слишком тесным.
+Ты справился с замками быстрее остальных, так что беги по дороге.
+Там, куда ведёт трасса, уже ждёт следующая дверь."'
+        },
+        '/home/observer/.sys': {
+            type: 'dir',
+            children: ['.sector2_key']
+        },
+        '/home/observer/.sys/.sector2_key': {
+            type: 'file',
+            perms: '-rw-------',
+            size: '168',
+            date: 'Nov 14 01:20',
+            encoded: true,
+            content: 'W1NFQ1RPUl8yX0dBVEVdCktFWV9DT0RFOiA3NDkyCkxPQ0FUSU9OOiDQodC10LLQtdGA0L3Ri9C5INCx0YPQvdC60LXRgCAo0JPQu9Cw0LLQsCAyKQ=='
+        }
+    };
+
+    let cwd = '/home/observer';
+    const cmdHistory = [];
+    let historyIdx = -1;
+
+    function bootTerminal() {
+        ttyScreen.style.display = 'block';
+        ttyHistory.innerHTML = '';
+        appendOutput('Debian GNU/Linux 12 (bookworm) node09-clog ttyS0
+
+Last login: Sat Nov 14 01:20:44 2026 from 10.14.9.2
+<span class="dim-color">Type 'help' for available shell commands.</span>
+');
+        updatePrompt();
+        setTimeout(function() { ttyInput.focus(); }, 50);
+    }
+
+    function updatePrompt() {
+        const displayPath = cwd === '/home/observer' ? '~' : cwd.replace('/home/observer', '~');
+        ttyPromptLabel.innerHTML = 'observer@node09-clog:<span class="path">' + displayPath + '</span>$';
+    }
+
+    function appendOutput(html) {
+        ttyHistory.innerHTML += html + '
+';
+        ttyScreen.scrollTop = ttyScreen.scrollHeight;
+    }
+
+    function resolvePath(target) {
+        if (!target || target === '~') return '/home/observer';
+        if (target.startsWith('~/')) target = '/home/observer/' + target.slice(2);
+        if (!target.startsWith('/')) {
+            target = cwd + '/' + target;
+        }
+        const parts = target.split('/').filter(Boolean);
+        const stack = [];
+        for (let i = 0; i < parts.length; i++) {
+            const p = parts[i];
+            if (p === '.') continue;
+            if (p === '..') {
+                if (stack.length > 0) stack.pop();
+            } else {
+                stack.push(p);
+            }
+        }
+        const resolved = '/' + stack.join('/');
+        if (resolved === '/' || resolved === '/home') return '/home/observer';
+        return resolved;
+    }
+
+    function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function decodeBase64Utf8(b64) {
+        const bin = atob(b64.trim());
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    ttyInput.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (cmdHistory.length > 0 && historyIdx > 0) {
+                historyIdx--;
+                ttyInput.value = cmdHistory[historyIdx];
+            }
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (historyIdx < cmdHistory.length - 1) {
+                historyIdx++;
+                ttyInput.value = cmdHistory[historyIdx];
+            } else {
+                historyIdx = cmdHistory.length;
+                ttyInput.value = '';
+            }
+        } else if (e.key === 'Tab') {
+            e.preventDefault();
+            autocomplete();
+        } else if (e.key === 'Enter') {
+            const raw = ttyInput.value;
+            const displayPath = cwd === '/home/observer' ? '~' : cwd.replace('/home/observer', '~');
+            appendOutput('<span class="tty-prompt">observer@node09-clog:<span class="path">' + displayPath + '</span>$</span> ' + escapeHtml(raw));
+            if (raw.trim()) {
+                cmdHistory.push(raw);
+                historyIdx = cmdHistory.length;
+            }
+            ttyInput.value = '';
+            executeCommand(raw.trim());
+        }
+    });
+
+    function autocomplete() {
+        const val = ttyInput.value;
+        const parts = val.split(/\s+/);
+        if (parts.length < 2) return;
+        const last = parts[parts.length - 1];
+        const slashIdx = last.lastIndexOf('/');
+        const dirPart = slashIdx >= 0 ? last.slice(0, slashIdx + 1) : '';
+        const prefix = slashIdx >= 0 ? last.slice(slashIdx + 1) : last;
+        const targetDir = resolvePath(dirPart || '.');
+        const node = fs[targetDir];
+        if (node && node.type === 'dir') {
+            const matches = node.children.filter(function(c) { return c.startsWith(prefix); });
+            if (matches.length === 1) {
+                parts[parts.length - 1] = dirPart + matches[0];
+                ttyInput.value = parts.join(' ');
+            }
+        }
+    }
+
+    function executeCommand(raw) {
+        if (!raw) return;
+        const args = raw.split(/\s+/);
+        const cmd = args[0];
+
+        if (cmd === 'help') {
+            appendOutput('GNU bash, version 5.2.15(1)-release (x86_64-pc-linux-gnu)
+Available commands:
+  ls [-la] [dir]       list directory contents
+  cd [dir]             change working directory
+  pwd                  print name of current/working directory
+  cat <file>           concatenate files and print on the standard output
+  base64 -d <file>     decode base64 encoded file
+  whoami               print effective userid
+  uname -a             print system information
+  clear                clear the terminal screen
+  exit                 close tty session');
+        } else if (cmd === 'pwd') {
+            appendOutput(cwd);
+        } else if (cmd === 'whoami') {
+            appendOutput('observer');
+        } else if (cmd === 'uname') {
+            if (args[1] === '-a') {
+                appendOutput('Linux node09-clog 6.1.0-26-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.112-1 x86_64 GNU/Linux');
+            } else {
+                appendOutput('Linux');
+            }
+        } else if (cmd === 'clear') {
+            ttyHistory.innerHTML = '';
+        } else if (cmd === 'exit') {
+            ttyScreen.style.display = 'none';
+            ttyUnlocked = false;
+            navClicks.incidents = 0;
+            navClicks.official = 0;
+            navClicks.appeals = 0;
+        } else if (cmd === 'cd') {
+            const target = resolvePath(args[1] || '~');
+            const node = fs[target];
+            if (!node) {
+                appendOutput('<span class="err-color">bash: cd: ' + escapeHtml(args[1]) + ': No such file or directory</span>');
+            } else if (node.type !== 'dir') {
+                appendOutput('<span class="err-color">bash: cd: ' + escapeHtml(args[1]) + ': Not a directory</span>');
+            } else {
+                cwd = target;
+                updatePrompt();
+            }
+        } else if (cmd === 'ls' || cmd === 'll') {
+            let showAll = (cmd === 'll');
+            let longFmt = (cmd === 'll');
+            let targetArg = null;
+
+            for (let i = 1; i < args.length; i++) {
+                if (args[i].startsWith('-')) {
+                    if (args[i].includes('a')) showAll = true;
+                    if (args[i].includes('l')) longFmt = true;
+                } else {
+                    targetArg = args[i];
+                }
+            }
+
+            const target = resolvePath(targetArg || '.');
+            const node = fs[target];
+            if (!node) {
+                appendOutput('<span class="err-color">ls: cannot access '' + escapeHtml(targetArg) + '': No such file or directory</span>');
+                return;
+            }
+            if (node.type === 'file') {
+                appendOutput(escapeHtml(target.split('/').pop()));
+                return;
+            }
+
+            let items = node.children.slice();
+            if (!showAll) {
+                items = items.filter(function(name) { return !name.startsWith('.'); });
+            } else {
+                items = ['.', '..'].concat(items);
+            }
+
+            if (!longFmt) {
+                const formatted = items.map(function(name) {
+                    if (name === '.' || name === '..') return '<span class="dir-color">' + name + '</span>';
+                    const child = fs[target + '/' + name];
+                    return (child && child.type === 'dir') ? '<span class="dir-color">' + escapeHtml(name) + '</span>' : escapeHtml(name);
+                });
+                appendOutput(formatted.join('  '));
+            } else {
+                const lines = ['total ' + (items.length * 4)];
+                for (let j = 0; j < items.length; j++) {
+                    const name = items[j];
+                    if (name === '.' || name === '..') {
+                        lines.push('drwxr-xr-x 2 observer observer 4096 Nov 14 01:20 <span class="dir-color">' + name + '</span>');
+                        continue;
+                    }
+                    const child = fs[target + '/' + name];
+                    if (child.type === 'dir') {
+                        lines.push('drwxr-x--- 2 observer observer 4096 Nov 14 01:20 <span class="dir-color">' + escapeHtml(name) + '</span>');
+                    } else {
+                        lines.push(child.perms + ' 1 observer observer ' + child.size.padStart(4, ' ') + ' ' + child.date + ' ' + escapeHtml(name));
+                    }
+                }
+                appendOutput(lines.join('
+'));
+            }
+        } else if (cmd === 'cat') {
+            if (!args[1]) {
+                appendOutput('<span class="err-color">cat: missing file operand</span>');
+                return;
+            }
+            const target = resolvePath(args[1]);
+            const node = fs[target];
+            if (!node) {
+                appendOutput('<span class="err-color">cat: ' + escapeHtml(args[1]) + ': No such file or directory</span>');
+            } else if (node.type === 'dir') {
+                appendOutput('<span class="err-color">cat: ' + escapeHtml(args[1]) + ': Is a directory</span>');
+            } else {
+                let out = escapeHtml(node.content);
+                if (node.encoded) {
+                    out += '
+<span class="dim-color"># [base64 payload detected — use 'base64 -d ' + escapeHtml(args[1]) + '' to decode]</span>';
+                }
+                appendOutput(out);
+            }
+        } else if (cmd === 'base64') {
+            if (args[1] !== '-d' || !args[2]) {
+                appendOutput('<span class="err-color">Usage: base64 -d <file></span>');
+                return;
+            }
+            const target = resolvePath(args[2]);
+            const node = fs[target];
+            if (!node || node.type !== 'file') {
+                appendOutput('<span class="err-color">base64: ' + escapeHtml(args[2]) + ': No such file or directory</span>');
+            } else if (!node.encoded) {
+                appendOutput('<span class="err-color">base64: invalid input</span>');
+            } else {
+                appendOutput(escapeHtml(decodeBase64Utf8(node.content)));
+            }
+        } else {
+            appendOutput('<span class="err-color">bash: ' + escapeHtml(cmd) + ': command not found</span>');
+        }
+    }
+});
+</script>
+
+</body>
+</html>
